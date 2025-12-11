@@ -1,0 +1,32 @@
+Fields to identify and fill USING EXACT VALUES:
+- "Citizenship / Country" → {step1['citizenship']}
+- "Type of Travel Document / Passport" → {step1['travel_document_type']}
+- "Purpose of visit" → {step1['purpose_of_visit']}
+- "Insurance?" → {"Yes" if step1['insurance'] else "No"}
+- Confirmations:
+    - IDENTIFY the checkbox whose input id matches "HasReadBorderCrossInfo" and label text contaains "I confirm that I have read and understood terms and conditions for entering territory Georgia.:
+    - Use this priority to find the checkbox: <label for="..."> matching text, aria-labelledby, aria-label, title, nearby visible text.
+    - - Scroll into view, ensure interactable, then click or set checked=true.
+- CAPTCHA:
+    - Solve it using OCR rules defined earlier.
+- Only press **Next** when all required elements are valid and the confirmation checkbox remains verified checked.
+- Never attempt to press Next, Continue, or any navigation control until the confirmation checkbox verification step above completes successfully.
+
+
+
+
+
+
+    # REPRESENTATIVE MODE:
+    # - If representative is enabled in data, look for "Application submitted by representative" checkbox/section
+    # - Fill representative fields:
+    #     • Relationship → {step4['representative']['relationship']}
+    #     • Representative First Name → {step4['representative']['first_name']}
+    #     • Representative Surname → {step4['representative']['surname']}
+    #     • Representative Travel Document No → {step4['representative']['travel_document_number']}
+
+    # COMPANION MODE:
+    # - If companion is enabled with {len(step4['representative']['companion']['people'])} people, look for "Travelling With Companion" section
+    # - Fill companion fields for each person:
+    # {chr(10).join([f'    • Person {i+1}: Relationship → {person["relationship"]}, First Name → {person["first_name"]}, Surname → {person["surname"]}, Passport → {person["travel_document_number"]}' for i, person in enumerate(step4['representative']['companion']['people'])])}
+    # - Click "Add person" if required for multiple companions.
